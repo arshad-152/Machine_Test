@@ -10,10 +10,12 @@ class UserSerializer(serializers.ModelSerializer):
 class ClientSerializer(serializers.ModelSerializer):
 
     created_by = UserSerializer(read_only=True)
+    updated_at = serializers.DateTimeField(read_only=True)  
+
 
     class Meta:
         model = Client
-        fields = ["id","name","email","phone","created_by","created_at"]
+        fields = ["id","name","email","phone","created_by","created_at","updated_at"]
 
 
 class ProjectSerializer(serializers.ModelSerializer):
@@ -27,9 +29,11 @@ class ProjectSerializer(serializers.ModelSerializer):
 
 
     created_by = UserSerializer(read_only=True)
+    updated_at = serializers.DateTimeField(read_only=True)  
+
 
 
 
     class Meta:
         model = Project
-        fields = ["id","name","client","client_id","users","user_ids","created_by","created_at"]
+        fields = ["id","name","client","client_id","users","user_ids","created_by","created_at","updated_at"]
